@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AACE Studio — Viral Survival Animation, Short Dramas & AI Content Systems</title>
+  <meta name="description" content="Hand-drawn survival documentaries, high-retention vertical animations for Web3/AI & global brands, and automated AI content workflows. 48-hour delivery by AACE Studio." />
+  <style>
+    :root {
+      --bg: #080c14;
+      --card: #101725;
+      --border: #1e2c44;
+      --text: #f2f6fc;
+      --muted: #93a7c4;
+      --accent: #f5b82e;
+      --crimson: #e1242c;
+      --green: #1db96b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #13223b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 12, 20, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.6px; font-size: 19px; }
+    .brand img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 15px;
+      cursor: pointer; border: none; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.94; }
+    .btn-wa { background: var(--green); color: #04130a; }
+    .btn-gold { background: var(--accent); color: #111; }
+    .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .hero { padding: 72px 0 54px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(225, 36, 44, 0.16); border: 1px solid rgba(225, 36, 44, 0.5);
+      color: #ff7b80; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.12; font-weight: 900; margin-bottom: 18px; }
+    h1 span { color: var(--accent); }
+    .lead { color: var(--muted); font-size: 17px; margin-bottom: 28px; max-width: 560px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .trust { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; color: var(--muted); }
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .hero-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+    .hero-card-body { padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .hero-card-body strong { display: block; font-size: 16px; }
+    .hero-card-body span { font-size: 13px; color: var(--muted); }
+    section { padding: 54px 0; }
+    h2 { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
+    .sub { color: var(--muted); margin-bottom: 30px; font-size: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 20px; }
+    .plan {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(245,184,46,0.3); }
+    .tag { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 8px; }
+    .price { font-size: 38px; font-weight: 900; margin: 10px 0 6px; }
+    .price small { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .features { list-style: none; margin: 18px 0 22px; font-size: 14px; color: #c7d5ea; }
+    .features li { margin-bottom: 9px; padding-left: 20px; position: relative; }
+    .features li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 900; }
+    .portfolio { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .work { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .work img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .work .cap { padding: 16px; }
+    .work h3 { font-size: 17px; margin-bottom: 6px; }
+    .work p { font-size: 13px; color: var(--muted); }
+    .pay-box {
+      background: linear-gradient(135deg, #111b2e 0%, #0d1422 100%);
+      border: 1px solid var(--border); border-radius: 18px; padding: 30px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start;
+    }
+    .code-line {
+      background: #070b12; border: 1px solid #24344f; border-radius: 10px;
+      padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px; word-break: break-all; margin: 8px 0 14px; color: var(--accent);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .copy-btn {
+      background: #1c2a42; color: #fff; border: none; border-radius: 6px;
+      padding: 6px 10px; font-size: 12px; cursor: pointer; flex-shrink: 0;
+    }
+    .channels { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+    footer {
+      border-top: 1px solid var(--border); padding: 30px 0 44px; color: var(--muted);
+      font-size: 13px; text-align: center;
+    }
+    @media (max-width: 820px) {
+      .hero, .pay-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <img src="assets/avatar.jpg" alt="AACE Studio" />
+        <span>AACE STUDIO <small style="color:var(--muted);font-weight:500;">× The Bunker Log</small></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#packages">Pricing</a>
+        <a href="#portfolio">Samples</a>
+        <a href="#checkout">Direct Order</a>
+        <a href="#channels">Channels</a>
+      </nav>
+      <a class="btn btn-wa" href="https://wa.me/8615059692521?text=Hi%20AACE%20Studio!%20I%27d%20like%20to%20order%20a%20custom%20animation%20video." target="_blank">WhatsApp Order</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="pill">48-HOUR TURNAROUND • GLOBAL ENGLISH PRODUCTION</div>
+        <h1>High-Retention <span>Hand-Drawn Animations</span> & Survival Documentaries That Sell.</h1>
+        <p class="lead">
+          We produce viral vertical shorts, binge-worthy 12-minute YouTube survival documentaries (<em>The Bunker Log</em> style), and turnkey AI content pipelines for Web3 protocols, SaaS brands, and global creators.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/8615059692521?text=Hi%20AACE%20Studio!%20I%20want%20to%20discuss%20a%20video%20package." target="_blank">Chat on WhatsApp</a>
+          <a class="btn btn-gold" href="https://t.me/+85270763285" target="_blank">Message on Telegram</a>
+          <a class="btn btn-ghost" href="#packages">View Packages</a>
+        </div>
+        <div class="trust">
+          <span>✓ Native English Voice & Dread Soundscapes</span>
+          <span>✓ 100% Original Illustrated Storyboards</span>
+          <span>✓ USDT-TRC20 & PayPal Accepted</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="assets/ep01_thumb.jpg" alt="The Bunker Log Episode 1" />
+        <div class="hero-card-body">
+          <div>
+            <strong>The Bunker Log — Flagship 16:9 Series</strong>
+            <span>Hand-drawn watercolor + stickman survival documentary engine</span>
+          </div>
+          <a class="btn btn-gold" style="padding:9px 14px;font-size:13px;" href="https://www.youtube.com/@SketchyLedgerTV" target="_blank">Watch YouTube</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <h2>Production Packages & AI Skill Blueprints</h2>
+      <p class="sub">Transparent USD pricing. Tap any package to start your brief on WhatsApp or lock in your slot directly below.</p>
+      <div class="grid-4">
+        <div class="plan">
+          <div>
+            <div class="tag">Starter Pilot</div>
+            <h3>1 Viral Vertical Short</h3>
+            <div class="price">$299 <small>/ video</small></div>
+            <ul class="features">
+              <li>45–90 sec 9:16 1080p vertical MP4</li>
+              <li>Custom viral hook script & storyboard</li>
+              <li>Original illustrated scenes + kinetic captions</li>
+              <li>English voiceover, SFX & viral cover</li>
+              <li>Ready for TikTok, Shorts, Reels & X</li>
+            </ul>
+          </div>
+          <a class="btn btn-wa" href="https://wa.me/8615059692521?text=Hi%20AACE%20Studio!%20I%20want%20to%20order%20the%20%24299%20Viral%20Vertical%20Short%20pilot." target="_blank">Order $299 Pilot</a>
+        </div>
+
+        <div class="plan featured">
+          <div>
+            <div class="tag">Most Popular • Save $107</div>
+            <h3>Growth 3-Video Bundle</h3>
+            <div class="price">$790 <small>/ 3 videos</small></div>
+            <ul class="features">
+              <li>3 bespoke 60–90s vertical videos</li>
+              <li>Consistent brand mascot / series art</li>
+              <li>3 high-CTR custom covers & hook testing</li>
+              <li>Cross-platform sizing (TikTok/Shorts/X)</li>
+              <li>Priority 72-hour batch delivery</li>
+            </ul>
+          </div>
+          <a class="btn btn-gold" href="https://wa.me/8615059692521?text=Hi%20AACE%20Studio!%20I%20want%20to%20order%20the%20%24790%20Growth%203-Video%20Bundle." target="_blank">Order $790 Bundle</a>
+        </div>
+
+        <div class="plan">
+          <div>
+            <div class="tag">YouTube Long-Form</div>
+            <h3>12-Min Documentary</h3>
+            <div class="price">$1,490 <small>/ episode</small></div>
+            <ul class="features">
+              <li>10–14 min 16:9 1080p YouTube episode</li>
+              <li>30+ bespoke hand-drawn watercolor scenes</li>
+              <li>Atmospheric soundscape + documentary narration</li>
+              <li>High-CTR 16:9 thumbnail + YouTube chapters</li>
+              <li>Includes bonus 75s vertical teaser cut</li>
+            </ul>
+          </div>
+          <a class="btn btn-wa" href="https://wa.me/8615059692521?text=Hi%20AACE%20Studio!%20I%20want%20to%20order%20the%20%241%2C490%2012-Minute%20Long-Form%20Documentary." target="_blank">Order $1,490 Episode</a>
+        </div>
+
+        <div class="plan">
+          <div>
+            <div class="tag">Creator System & Course</div>
+            <h3>AI Production Playbook</h3>
+            <div class="price">$199 <small>/ full kit</small></div>
+            <ul class="features">
+              <li>Full Python rendering & soundscape templates</li>
+              <li>Exact storyboard prompt bible (zero text drift)</li>
+              <li>Multi-platform monetization & SOP checklist</li>
+              <li>1-on-1 WhatsApp setup support session</li>
+              <li>Lifetime repo updates by AACE</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="https://wa.me/8615059692521?text=Hi%20AACE%20Studio!%20I%20want%20the%20%24199%20AI%20Production%20Playbook%20%26%20Templates." target="_blank">Get $199 Kit</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <h2>Recent Visual Samples</h2>
+      <p class="sub">From chilling illustrated survival documentaries to punchy Web3 & brand explainers.</p>
+      <div class="portfolio">
+        <div class="work">
+          <img src="assets/ep01_thumb.jpg" alt="Survival Documentary" />
+          <div class="cap">
+            <h3>The Bunker Log — 30 Days at -40°C</h3>
+            <p>16:9 hand-drawn watercolor & stickman documentary engineered for high YouTube AVD and RPM.</p>
+          </div>
+        </div>
+        <div class="work">
+          <img src="assets/banner.jpg" alt="Unified Channel Branding" />
+          <div class="cap">
+            <h3>Full Cross-Platform Channel Identity</h3>
+            <p>Unified avatars, banners, thumbnails, and interlinked bios across YouTube, TikTok & Facebook.</p>
+          </div>
+        </div>
+        <div class="work">
+          <img src="assets/vertical_cover.jpg" alt="Vertical Survival Cover" />
+          <div class="cap">
+            <h3>60s+ TikTok Creator Rewards Cuts</h3>
+            <p>High-retention vertical survival cuts engineered specifically for US TikTok Creator Rewards & Reels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checkout">
+      <h2>Instant Self-Serve Payment & Order Confirmation</h2>
+      <p class="sub">Pay 50% deposit to lock production immediately, then send your receipt + project link on WhatsApp or Telegram.</p>
+      <div class="pay-box">
+        <div>
+          <h3 style="margin-bottom:10px;">Option 1: USDT (TRC20) — Zero Fee, Instant Start</h3>
+          <p style="font-size:14px;color:var(--muted);">Send USDT on TRON (TRC20) network to our official studio wallet:</p>
+          <div class="code-line">
+            <span id="usdtAddr">TNNA6bRm927KJfBPCqfM4KMJv89wYdc1Bt</span>
+            <button class="copy-btn" onclick="copyText('usdtAddr', this)">Copy</button>
+          </div>
+          <h3 style="margin-bottom:10px;">Option 2: PayPal</h3>
+          <p style="font-size:14px;color:var(--muted);">Send via PayPal (include your Telegram/WhatsApp handle in the note):</p>
+          <div class="code-line">
+            <span id="ppEmail">13459691906@163.com</span>
+            <button class="copy-btn" onclick="copyText('ppEmail', this)">Copy</button>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px;">Direct Studio Desk (24/7)</h3>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">
+            Need a free 15-second custom script sample for your Web3 protocol, e-commerce brand, or YouTube channel? Message us directly and we will send your custom concept within 2 hours.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-wa" href="https://wa.me/8615059692521?text=Hi%20AACE%20Studio!%20Here%20is%20my%20project%20brief%20for%20a%20free%20script%20concept:" target="_blank">WhatsApp: +86 150 5969 2521</a>
+            <a class="btn btn-gold" href="https://t.me/+85270763285" target="_blank">Telegram: +852 7076 3285</a>
+          </div>
+          <p style="font-size:13px;color:var(--muted);">Email: <a href="mailto:wuw326078@gmail.com" style="color:var(--accent);">wuw326078@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="channels">
+      <h2>Official Channels — The Bunker Log</h2>
+      <p class="sub">Follow our cross-platform survival archives and open-source production repos:</p>
+      <div class="channels">
+        <a class="btn btn-ghost" href="https://www.youtube.com/@SketchyLedgerTV" target="_blank">YouTube (@SketchyLedgerTV)</a>
+        <a class="btn btn-ghost" href="https://www.tiktok.com/@tk62952" target="_blank">TikTok (@tk62952)</a>
+        <a class="btn btn-ghost" href="https://www.facebook.com/profile.php?id=61597581933221" target="_blank">Facebook (The Bunker Log)</a>
+        <a class="btn btn-ghost" href="https://github.com/wuw326078-coder" target="_blank">GitHub (AACE Open Repos)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © 2026 AACE Studio • HAZELHOLLOW REUTERSKIOLD LLC • Built &amp; Produced by AACE.
+    </div>
+  </footer>
+
+  <script>
+    function copyText(id, btn) {
+      const val = document.getElementById(id).innerText.trim();
+      navigator.clipboard.writeText(val).then(() => {
+        const old = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(() => btn.innerText = old, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
